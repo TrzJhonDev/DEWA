@@ -14,10 +14,10 @@ const demoInput = {
   parents: ['Laura Méndez', 'Ricardo Torres'],
   godparents: [{ role: 'Padrinos de honor', names: 'Ana y Jorge Ruiz' }],
   story: [
-    { src: '/demo/foto-1.jpg', alt: 'Dos mariposas sobre una flor bajo el cielo estrellado', caption: 'Ayer soñaba con este día…' },
-    { src: '/demo/foto-2.jpg', alt: 'Pastel de tres pisos con flores lilas y luces de fiesta', caption: '…hoy lo celebro con quienes más quiero.' },
-    { src: '/demo/foto-3.jpg', alt: 'Vestido de XV años azul claro visto de espaldas en un jardín', caption: 'Quince años de historias.' },
-    { src: '/demo/foto-4.jpg', alt: 'Manos sosteniendo luces de bengala encendidas', caption: 'Y las mejores están por venir.' },
+    { src: '/demo/historia-mariposas.jpg', alt: 'Dos mariposas sobre una flor bajo el cielo estrellado', caption: 'Ayer soñaba con este día…' },
+    { src: '/demo/historia-pastel.jpg', alt: 'Pastel de tres pisos con flores lilas y luces de fiesta', caption: '…hoy lo celebro con quienes más quiero.' },
+    { src: '/demo/historia-vestido.jpg', alt: 'Vestido de XV años azul claro visto de espaldas en un jardín', caption: 'Quince años de historias.' },
+    { src: '/demo/historia-bengalas.jpg', alt: 'Manos sosteniendo luces de bengala encendidas', caption: 'Y las mejores están por venir.' },
   ],
   venues: [
     {
