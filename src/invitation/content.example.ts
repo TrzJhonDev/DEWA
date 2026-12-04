@@ -1,0 +1,63 @@
+import { InvitationContent, type InvitationInput } from './schema';
+
+/**
+ * Datos de la demo "Mariposas de Medianoche".
+ * Regla: ninguna escena escribe textos fijos; todo sale de aquí.
+ * Para una invitación nueva basta con copiar este archivo y cambiar los datos.
+ */
+const demoInput = {
+  eventType: 'xv',
+  themeId: 'midnight-butterflies',
+  honoree: { name: 'Valentina', phrase: 'Hay momentos que se esperan toda la vida. Este es el mío.' },
+  date: '2027-04-17T18:00:00-06:00',
+  timezone: 'America/Mexico_City',
+  parents: ['Laura Méndez', 'Ricardo Torres'],
+  godparents: [{ role: 'Padrinos de honor', names: 'Ana y Jorge Ruiz' }],
+  story: [
+    { src: '/demo/foto-1.jpg', alt: 'Valentina de niña', caption: 'Ayer soñaba con este día…' },
+    { src: '/demo/foto-2.jpg', alt: 'Valentina riendo', caption: '…hoy lo celebro con quienes más quiero.' },
+    { src: '/demo/foto-3.jpg', alt: 'Valentina con su vestido', caption: 'Quince años de historias.' },
+    { src: '/demo/foto-4.jpg', alt: 'Valentina y su familia', caption: 'Y las mejores están por venir.' },
+  ],
+  venues: [
+    {
+      kind: 'ceremony',
+      title: 'Misa de acción de gracias',
+      name: 'Parroquia de San Juan',
+      address: 'Av. Principal 123',
+      time: '17:00',
+      lat: 19.4326,
+      lng: -99.1332,
+    },
+    {
+      kind: 'reception',
+      title: 'Recepción',
+      name: 'Salón Los Candiles',
+      address: 'Calle Jardín 45',
+      time: '19:00',
+      lat: 19.4361,
+      lng: -99.1415,
+    },
+  ],
+  itinerary: [
+    { time: '17:00', label: 'Misa' },
+    { time: '19:00', label: 'Recepción' },
+    { time: '20:00', label: 'Vals' },
+    { time: '21:00', label: 'Cena' },
+    { time: '22:00', label: '¡A bailar!' },
+  ],
+  dressCode: {
+    label: 'Formal',
+    note: 'El color lila está reservado para la quinceañera',
+    colors: ['#0B1026', '#C9A24B', '#E8E1F5'],
+  },
+  gifts: {
+    note: 'Tu presencia es mi mejor regalo. Si deseas obsequiarme algo:',
+    links: [{ label: 'Mesa de regalos', url: 'https://example.com' }],
+  },
+  rsvp: { deadline: '2027-04-01', maxCompanions: 2 },
+  music: { src: '/demo/musica.mp3', title: 'Vals de medianoche' },
+} satisfies InvitationInput;
+
+/** Validado al importar: si un dato no cumple el esquema, la demo falla al compilar o al cargar, no frente al invitado. */
+export const demoContent: InvitationContent = InvitationContent.parse(demoInput);
