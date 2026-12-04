@@ -3,7 +3,10 @@ import { useRef, useState } from 'react';
 import { MusicPlayer, type MusicHandle } from './audio/MusicPlayer';
 import { SmoothScroll } from './motion/SmoothScroll';
 import { Countdown } from './scenes/Countdown';
+import { DressCode } from './scenes/DressCode';
 import { Envelope } from './scenes/Envelope';
+import { Gifts } from './scenes/Gifts';
+import { Itinerary } from './scenes/Itinerary';
 import { People } from './scenes/People';
 import { Reveal } from './scenes/Reveal';
 import { Story } from './scenes/Story';
@@ -42,6 +45,9 @@ export function Invitation({ content, children }: Props) {
         {content.venues.map((v) => (
           <Venue key={v.kind} v={v} />
         ))}
+        <Itinerary items={content.itinerary} />
+        {content.dressCode && <DressCode {...content.dressCode} />}
+        {content.gifts && <Gifts {...content.gifts} />}
         {children}
         {content.music && <MusicPlayer ref={music} src={content.music.src} title={content.music.title} />}
       </main>
