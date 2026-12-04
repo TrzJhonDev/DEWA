@@ -39,6 +39,22 @@ src/
 
 **Regla:** las escenas no escriben textos fijos del evento; todo sale del contenido.
 
+## Configurar Supabase (base de datos y cuentas)
+
+La app corre en tu computadora; solo la base de datos de prueba vive en un proyecto gratis de Supabase.
+
+1. Entra a [supabase.com](https://supabase.com), crea una cuenta y un proyecto nuevo (plan gratis). Ponle de nombre `dewa-dev`, elige la región más cercana y guarda la contraseña de la base de datos en tu gestor de contraseñas.
+2. Copia `.env.example` como `.env.local` (en la raíz del proyecto).
+3. En Supabase ve a **Project Settings → API Keys** y pega en `.env.local`:
+   - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
+   - **Publishable key** (`sb_publishable_…`) → `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - **Secret key** (`sb_secret_…`) → `SUPABASE_SECRET_KEY`
+4. Reinicia `npm run dev`.
+
+`.env.local` no se sube a GitHub. La **secret key** da acceso total a la base: no la pegues en chats, capturas ni en código.
+
+Clientes en `src/lib/supabase/`: `client.ts` (navegador), `server.ts` (servidor, con la sesión del usuario) y `admin.ts` (llave secreta, solo servidor). `src/proxy.ts` renueva la sesión en las rutas del panel.
+
 ## Landing y lista de espera
 
 - **Precio:** edita `launchPrice` (y opcionalmente `regularPrice`) en `src/landing/config.ts`. Mientras sea `null`, la landing ofrece "precio especial" sin cifra.
