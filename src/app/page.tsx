@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DemoVideo } from '@/landing/DemoVideo';
+import { Ambient } from '@/ui/Ambient';
 import { WaitlistForm } from '@/landing/WaitlistForm';
 import { formatPrice, landing } from '@/landing/config';
 
@@ -32,66 +33,97 @@ const benefits = [
   },
 ];
 
-const cta =
-  'inline-flex w-full max-w-xs sm:w-auto items-center justify-center rounded-full px-7 py-3.5 font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
+/** Animación de entrada al cargar (solo la portada); `d` = retraso en segundos. */
+const enter = (d: number) => ({ className: 'enter', style: { '--d': `${d}s` } as React.CSSProperties });
 
 export default function Home() {
   return (
-    <div className="brand min-h-svh">
+    // isolate: el fondo animado (z-index negativo) queda detrás del contenido
+    <div className="brand relative isolate min-h-svh overflow-x-clip">
+      <Ambient butterflies={3} />
+
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <span className="text-lg font-semibold tracking-[0.35em]">DEWA</span>
-        <a href="#lista" className="text-sm text-accent underline-offset-4 hover:underline">
+        <a href="#lista" className="btn-ghost px-4 py-2 text-sm">
           Lista de espera
         </a>
       </header>
 
       <main>
         {/* Portada */}
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-12 pb-20 md:grid-cols-[1.1fr_1fr] md:pt-20">
+        <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pt-14 pb-24 md:grid-cols-[1.1fr_1fr] md:pt-20">
           <div className="text-center md:text-left">
-            <p className="text-sm tracking-[0.3em] text-accent uppercase">Invitaciones para XV años</p>
-            <h1 className="mt-5 font-display text-hero leading-[0.95] text-balance">
-              Invitaciones que se abren como una película
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl text-body text-ink/80 md:mx-0">
-              Tus invitados reciben un enlace por WhatsApp, tocan el sobre y comienza la función: música, tu nombre,
-              tus fotos y la confirmación de asistencia en el mismo lugar.
+            <p {...enter(0)}>
+              <span className="eyebrow md:justify-start md:before:hidden">Invitaciones para XV años</span>
             </p>
-            <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center md:justify-start">
-              <Link href="/demo" className={`${cta} bg-accent text-surface hover:brightness-110`}>
+            {/* El título no lleva animación de entrada: es lo primero que se pinta (LCP) y debe verse de inmediato */}
+            <h1>
+              <span className="mt-6 block font-display text-hero leading-[0.98] text-balance">
+                Invitaciones que se abren{' '}
+                <span className="text-gold shimmer italic">como una película</span>
+              </span>
+            </h1>
+            <p {...enter(0.25)}>
+              <span className="mx-auto mt-6 block max-w-xl text-body text-ink/80 md:mx-0">
+                Tus invitados reciben un enlace por WhatsApp, tocan el sobre y comienza la función: música, tu nombre,
+                tus fotos y la confirmación de asistencia en el mismo lugar.
+              </span>
+            </p>
+            <div
+              {...enter(0.4)}
+              className="enter mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center md:justify-start"
+            >
+              <Link href="/demo" className="btn-gold w-full max-w-xs px-8 py-4 sm:w-auto">
                 Ver demo
+                <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                </svg>
               </Link>
-              <a href="#lista" className={`${cta} border border-ink/25 hover:border-accent hover:text-accent`}>
+              <a href="#lista" className="btn-ghost w-full max-w-xs px-8 py-4 sm:w-auto">
                 Unirme a la lista de espera
               </a>
             </div>
           </div>
-          <DemoVideo />
+          <div {...enter(0.3)}>
+            <DemoVideo />
+          </div>
         </section>
 
         {/* Beneficios */}
-        <section aria-labelledby="beneficios" className="bg-surface-2/60 py-20">
+        <section aria-labelledby="beneficios" className="py-24">
           <div className="mx-auto max-w-6xl px-6">
-            <h2 id="beneficios" className="text-center font-serif text-title leading-tight text-balance">
+            <p className="eyebrow fade-in-view">Por qué DEWA</p>
+            <h2
+              id="beneficios"
+              className="fade-in-view mt-4 text-center font-serif text-title leading-tight text-balance"
+            >
               Lo que tus invitados van a recordar
             </h2>
-            <ul className="mt-12 grid gap-6 md:grid-cols-3">
-              {benefits.map((b) => (
-                <li key={b.title} className="rounded-2xl border border-ink/10 bg-surface p-7">
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className="size-11 rounded-full bg-accent/15 p-2.5 text-accent"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.6}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    {b.icon}
-                  </svg>
-                  <h3 className="mt-5 font-serif text-2xl leading-snug font-semibold">{b.title}</h3>
-                  <p className="mt-3 text-ink/80">{b.text}</p>
+            <ul className="mt-14 grid gap-6 md:grid-cols-3">
+              {benefits.map((b, i) => (
+                <li
+                  key={b.title}
+                  className="fade-in-view"
+                  // Cascada: cada tarjeta termina de entrar un poco después que la anterior
+                  style={{ animationRange: `entry ${i * 12}% entry ${60 + i * 12}%` }}
+                >
+                  {/* Tarjeta en un div aparte: la animación de entrada fija `translate` y anularía la elevación al pasar el cursor */}
+                  <div className="group card-glass card-hover h-full p-8">
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="size-14 rounded-2xl border border-accent/40 bg-accent/10 p-3.5 text-accent transition-[rotate,scale,background-color] duration-500 group-hover:scale-110 group-hover:-rotate-6 group-hover:bg-accent/20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.6}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      {b.icon}
+                    </svg>
+                    <h3 className="mt-6 font-serif text-2xl leading-snug font-semibold">{b.title}</h3>
+                    <p className="mt-3 text-ink/80">{b.text}</p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -99,44 +131,74 @@ export default function Home() {
         </section>
 
         {/* Precio de lanzamiento */}
-        <section aria-labelledby="precio" className="mx-auto max-w-3xl px-6 py-20 text-center">
-          <p className="text-sm tracking-[0.3em] text-accent uppercase">Precio de lanzamiento</p>
-          {landing.launchPrice !== null ? (
-            <h2 id="precio" className="mt-4 font-serif text-title">
-              {landing.regularPrice !== null && (
-                <s className="mr-3 align-middle text-[0.6em] text-ink/60">
-                  <span className="sr-only">Antes </span>
-                  {formatPrice(landing.regularPrice)}
-                </s>
-              )}
-              <span className="sr-only">Ahora </span>
-              {formatPrice(landing.launchPrice)} <span className="text-lg text-ink/70">{landing.currency}</span>
-            </h2>
-          ) : (
-            <h2 id="precio" className="mt-4 font-serif text-title leading-tight text-balance">
-              Precio especial para quien se anote primero
-            </h2>
-          )}
-          <ul className="mx-auto mt-8 max-w-lg space-y-3 text-left">
-            {landing.includes.map((item) => (
-              <li key={item} className="flex gap-3">
-                <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
-                {item}
-              </li>
-            ))}
-          </ul>
+        <section aria-labelledby="precio" className="px-6 py-24">
+          <div className="card-glass fade-in-view relative mx-auto max-w-2xl overflow-hidden px-6 py-14 text-center sm:px-12">
+            {/* Resplandor dorado detrás del precio */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-40 left-1/2 -z-10 size-96 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--c-accent)_30%,transparent),transparent_65%)]"
+            />
+            <p className="eyebrow">Precio de lanzamiento</p>
+            {landing.launchPrice !== null ? (
+              <h2 id="precio" className="mt-6 font-serif">
+                {landing.regularPrice !== null && (
+                  <s className="mr-4 align-middle text-3xl text-ink/60">
+                    <span className="sr-only">Antes </span>
+                    {formatPrice(landing.regularPrice)}
+                  </s>
+                )}
+                <span className="sr-only">Ahora </span>
+                <span className="text-gold text-[clamp(4rem,16vw,6rem)] leading-none font-semibold">
+                  {formatPrice(landing.launchPrice)}
+                </span>{' '}
+                <span className="text-lg text-ink/70">{landing.currency}</span>
+              </h2>
+            ) : (
+              <h2 id="precio" className="mt-6 font-serif text-title leading-tight text-balance">
+                Precio especial para quien se anote primero
+              </h2>
+            )}
+            <ul className="mx-auto mt-10 max-w-md space-y-4 text-left">
+              {landing.includes.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="mt-0.5 size-5 shrink-0 rounded-full bg-accent/20 p-1 text-accent"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={3}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m5 12.5 4.5 4.5L19 7.5" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <a href="#lista" className="btn-gold mt-10 px-8 py-4">
+              Quiero ese precio
+            </a>
+          </div>
         </section>
 
         {/* Lista de espera */}
-        <section id="lista" aria-labelledby="lista-titulo" className="scroll-mt-6 bg-surface-2/60 px-6 py-20">
+        <section id="lista" aria-labelledby="lista-titulo" className="scroll-mt-6 px-6 py-24">
           <div className="mx-auto max-w-md">
-            <h2 id="lista-titulo" className="text-center font-serif text-title leading-tight text-balance">
+            <p className="eyebrow fade-in-view">Lista de espera</p>
+            <h2
+              id="lista-titulo"
+              className="fade-in-view mt-4 text-center font-serif text-title leading-tight text-balance"
+            >
               Aparta tu lugar
             </h2>
-            <p className="mt-4 mb-10 text-center text-ink/80">
+            <p className="fade-in-view mt-4 mb-10 text-center text-ink/80">
               Déjanos tus datos y te avisamos cuando abramos, con el precio de lanzamiento.
             </p>
-            <WaitlistForm />
+            <div className="card-glass fade-in-view p-6 sm:p-8">
+              <WaitlistForm />
+            </div>
           </div>
         </section>
       </main>

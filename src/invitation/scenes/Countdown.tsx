@@ -32,13 +32,26 @@ export function Countdown({ date }: { date: string }) {
 
   return (
     <section className="scene">
-      <div className="text-center">
-        <p className="mb-8 tracking-[0.3em] text-accent uppercase">{arrived ? '¡Llegó el gran día!' : 'Faltan'}</p>
-        <div className="grid w-[min(100%,22rem)] grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off">
+      <div className="w-full text-center">
+        <p data-reveal className="eyebrow">{arrived ? '¡Llegó el gran día!' : 'Faltan'}</p>
+        <div
+          className="mx-auto mt-10 grid w-[min(100%,34rem)] grid-cols-4 gap-2.5 sm:gap-4"
+          role="timer"
+          aria-live="off"
+        >
           {Object.entries(t ?? { días: 0, horas: 0, min: 0, seg: 0 }).map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-ink/15 bg-surface-2/60 px-1 py-4">
-              <span className="block font-serif text-4xl tabular-nums">{String(value).padStart(2, '0')}</span>
-              <span className="text-xs tracking-widest uppercase opacity-70">{label}</span>
+            <div
+              key={label}
+              data-reveal="scale"
+              className="card-glass card-hover relative overflow-hidden rounded-2xl px-1 py-5 sm:py-7"
+            >
+              {/* Línea dorada arriba de cada número */}
+              <span aria-hidden="true" className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
+              {/* key = valor: al cambiar, el número entra con una pequeña animación (.tick) */}
+              <span key={value} className="tick block font-serif text-[clamp(2.25rem,9vw,3.75rem)] leading-none tabular-nums">
+                {String(value).padStart(2, '0')}
+              </span>
+              <span className="mt-2 block text-[0.65rem] tracking-[0.25em] text-accent uppercase sm:text-xs">{label}</span>
             </div>
           ))}
         </div>

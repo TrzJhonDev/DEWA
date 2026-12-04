@@ -1,7 +1,9 @@
 'use client';
 import { useRef, useState } from 'react';
+import { Ambient } from '@/ui/Ambient';
 import { MusicPlayer, type MusicHandle } from './audio/MusicPlayer';
 import { SmoothScroll } from './motion/SmoothScroll';
+import { useScrollReveal } from './motion/useScrollReveal';
 import { Closing } from './scenes/Closing';
 import { Countdown } from './scenes/Countdown';
 import { DressCode } from './scenes/DressCode';
@@ -23,6 +25,8 @@ import './themes/midnight-butterflies/theme.css';
 export function Invitation({ content }: { content: InvitationContent }) {
   const music = useRef<MusicHandle>(null);
   const [revealed, setRevealed] = useState(false);
+  const root = useRef<HTMLElement>(null);
+  useScrollReveal(root);
   const { honoree } = content;
 
   // La zona horaria viene del contenido: la fecha se ve igual en el servidor y en cualquier celular.
@@ -32,7 +36,9 @@ export function Invitation({ content }: { content: InvitationContent }) {
 
   return (
     <SmoothScroll>
-      <main className={`theme-${content.themeId}`}>
+      {/* isolate: el fondo animado (z-index negativo) queda detrás del contenido pero delante del color base */}
+      <main ref={root} className={`theme-${content.themeId} isolate`}>
+        <Ambient butterflies={5} />
         {/* 1 */}
         <Envelope name={honoree.name} onOpen={() => void music.current?.start()} onReveal={() => setRevealed(true)} />
         {/* 2 */}

@@ -82,6 +82,12 @@ export function Envelope({ name, onOpen, onReveal }: Props) {
   return (
     <div ref={root}>
       <div className="env-overlay fixed inset-0 z-40 grid place-items-center overflow-hidden bg-surface">
+        {/* Mismo cielo que el fondo animado, con un resplandor dorado detrás del sobre */}
+        <div aria-hidden="true" className="ambient-sky" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 size-[min(130vw,42rem)] -translate-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--c-accent)_20%,transparent),transparent_60%)]"
+        />
         <button
           type="button"
           onClick={open}

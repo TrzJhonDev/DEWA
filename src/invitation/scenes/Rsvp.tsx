@@ -65,12 +65,13 @@ export function Rsvp({ honoree, maxCompanions, deadline, whatsapp }: Props) {
     }
   }
 
-  const field = 'mt-1 w-full rounded-xl border border-ink/15 bg-ink/10 p-3 text-base text-ink'; // text-base (16 px): evita el zoom automático de iPhone
+  const field =
+    'mt-1.5 w-full rounded-xl border border-ink/15 bg-surface/60 p-3 text-base text-ink transition focus:border-accent focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--c-accent)_18%,transparent)] focus:outline-none'; // text-base (16 px): evita el zoom automático de iPhone
 
   return (
     <section className="scene" id="confirmar">
       {sent ? (
-        <div className="text-center" role="status">
+        <div className="card-glass w-full max-w-md px-7 py-14 text-center" role="status">
           <p className="font-display text-[clamp(2.5rem,12vw,4rem)] leading-tight text-accent">¡Gracias!</p>
           <p className="mt-2 font-serif text-[clamp(1.4rem,6vw,2rem)]">Tu respuesta se abrió en WhatsApp.</p>
           <p className="mt-4 text-sm opacity-70">Si no se envió, regresa y toca “Enviar” en el chat.</p>
@@ -79,9 +80,10 @@ export function Rsvp({ honoree, maxCompanions, deadline, whatsapp }: Props) {
           </button>
         </div>
       ) : (
-        <form onSubmit={onSubmit} className="w-full max-w-md space-y-5">
+        <form onSubmit={onSubmit} data-reveal className="card-glass w-full max-w-md space-y-5 px-6 py-10 sm:px-9">
+          <p className="eyebrow">R. S. V. P.</p>
           <h2 className="text-center font-serif text-title leading-tight">Confirma tu asistencia</h2>
-          <p className="text-center opacity-70">Antes del {formatDeadline(deadline)}</p>
+          <p className="text-center text-ink/70">Antes del {formatDeadline(deadline)}</p>
 
           <label className="block">
             Nombre completo
@@ -97,7 +99,7 @@ export function Rsvp({ honoree, maxCompanions, deadline, whatsapp }: Props) {
               ].map((o) => (
                 <label
                   key={o.value}
-                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-ink/15 bg-ink/10 p-3 has-[:checked]:border-accent has-[:checked]:bg-accent/15"
+                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-ink/15 bg-surface/60 p-3 transition hover:border-accent/60 has-[:checked]:border-accent has-[:checked]:bg-accent/15 has-[:checked]:shadow-[0_0_20px_-6px_var(--c-accent)]"
                 >
                   <input
                     type="radio"
@@ -131,7 +133,10 @@ export function Rsvp({ honoree, maxCompanions, deadline, whatsapp }: Props) {
             <textarea name="message" rows={3} maxLength={500} className={field} />
           </label>
 
-          <button type="submit" className="w-full rounded-full bg-accent py-4 font-semibold text-surface">
+          <button type="submit" className="btn-gold w-full py-4">
+            <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z" />
+            </svg>
             Confirmar por WhatsApp
           </button>
         </form>

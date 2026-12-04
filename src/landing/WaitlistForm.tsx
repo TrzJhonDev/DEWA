@@ -5,15 +5,15 @@ import { joinWaitlist } from './waitlist';
 import { EVENT_TYPES, type WaitlistState } from './waitlist-schema';
 
 const field =
-  'mt-2 block w-full rounded-xl border border-ink/20 bg-surface px-4 py-3 text-base text-ink placeholder:text-ink/45 ' +
-  'focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 aria-[invalid=true]:border-red-300';
+  'mt-2 block w-full rounded-xl border border-ink/20 bg-surface/70 px-4 py-3 text-base text-ink placeholder:text-ink/45 transition ' +
+  'hover:border-ink/35 focus:border-accent focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--c-accent)_18%,transparent)] focus:outline-none aria-[invalid=true]:border-red-300';
 
 export function WaitlistForm() {
   const [state, action, pending] = useActionState(joinWaitlist, { status: 'idle' } as WaitlistState);
 
   if (state.status === 'ok') {
     return (
-      <div role="status" className="rounded-2xl border border-accent/40 bg-surface-2 p-8 text-center">
+      <div role="status" className="enter py-6 text-center">
         <p className="font-serif text-3xl">¡Listo, {state.name}!</p>
         <p className="mt-3 text-ink/80">
           Ya estás en la lista de espera. Te escribiremos antes del lanzamiento con tu precio especial.
@@ -106,7 +106,7 @@ export function WaitlistForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full cursor-pointer rounded-full bg-accent px-6 py-4 font-semibold text-surface transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
+        className="btn-gold w-full cursor-pointer px-6 py-4 disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? 'Guardando…' : 'Quiero mi lugar en la lista'}
       </button>
