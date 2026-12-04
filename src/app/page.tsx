@@ -104,7 +104,7 @@ export default function Home() {
           {landing.launchPrice !== null ? (
             <h2 id="precio" className="mt-4 font-serif text-title">
               {landing.regularPrice !== null && (
-                <s className="mr-3 text-ink/50">
+                <s className="mr-3 align-middle text-[0.6em] text-ink/60">
                   <span className="sr-only">Antes </span>
                   {formatPrice(landing.regularPrice)}
                 </s>

@@ -5,9 +5,9 @@
  * Mientras sea `null`, la landing no muestra cifra y ofrece precio especial a la lista de espera.
  */
 export const landing = {
-  launchPrice: null as number | null,
+  launchPrice: 799 as number | null,
   /** Precio normal, para mostrarlo tachado junto al de lanzamiento (opcional). */
-  regularPrice: null as number | null,
+  regularPrice: 1299 as number | null,
   currency: 'MXN',
   /** Qué incluye el precio de lanzamiento. */
   includes: [
