@@ -33,7 +33,16 @@ export async function proxy(request: NextRequest) {
   });
 
   // getClaims valida el token y lo renueva si hace falta. No poner código entre createServerClient y esta línea.
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+
+  // Sin sesión no se entra al panel. (Cada página vuelve a revisar con requireHost: esto solo ahorra el viaje.)
+  if (!data?.claims && request.nextUrl.pathname.startsWith('/app')) {
+    const login = new URL('/entrar', request.url);
+    login.searchParams.set('next', request.nextUrl.pathname);
+    const redirect = NextResponse.redirect(login);
+    for (const c of response.cookies.getAll()) redirect.cookies.set(c); // conservar cookies limpiadas por Supabase
+    return redirect;
+  }
 
   return response;
 }

@@ -58,6 +58,24 @@ La app corre en tu computadora; solo la base de datos de prueba vive en un proye
 
 Clientes en `src/lib/supabase/`: `client.ts` (navegador), `server.ts` (servidor, con la sesión del usuario) y `admin.ts` (llave secreta, solo servidor). `src/proxy.ts` renueva la sesión en las rutas del panel.
 
+## Configurar el inicio de sesión (cuentas de anfitrión)
+
+Los anfitriones entran sin contraseña: escriben su correo y reciben un **enlace** y un **código de 6 dígitos** (el código sirve si abren el correo en otro aparato). Si es su primera vez, la cuenta se crea sola.
+
+En Supabase (una sola vez):
+
+1. **Authentication → URL Configuration**
+   - *Site URL:* `http://localhost:3000` (en producción, tu dominio).
+   - *Redirect URLs:* agrega `http://localhost:3000/**`.
+2. **Authentication → Emails → Templates**: en **Magic link** y en **Confirm sign up**, cambia
+   - *Subject:* `Tu enlace para entrar a DEWA`
+   - *Body:* pega el contenido de [`supabase/templates/entrar.html`](supabase/templates/entrar.html) (en modo *Source*).
+3. **Google (opcional):** en **Authentication → Sign In / Providers → Google** pega el *Client ID* y *Client Secret* de Google Cloud y pon `NEXT_PUBLIC_AUTH_GOOGLE=1` en `.env.local`. Sin eso, el botón de Google no aparece.
+
+El correo que manda Supabase gratis solo llega a los miembros de tu organización de Supabase y tiene un límite de unos pocos correos por hora: sirve para probar. Para clientes reales se conecta Resend en el paso 3.12.
+
+**Rutas:** `/entrar` (inicio de sesión), `/auth/confirm` (recibe el enlace del correo y la vuelta de Google) y `/app` (panel "Mis eventos", pide sesión). `src/lib/auth.ts` tiene `getHost()` / `requireHost()`: toda página o acción del panel pregunta ahí quién es el anfitrión.
+
 ## Landing y lista de espera
 
 - **Precio:** edita `launchPrice` (y opcionalmente `regularPrice`) en `src/landing/config.ts`. Mientras sea `null`, la landing ofrece "precio especial" sin cifra.
