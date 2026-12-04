@@ -1,4 +1,5 @@
 import { InvitationContent, type InvitationInput } from './schema';
+import { themes, type ThemeId } from './themes/registry';
 
 /**
  * Datos de la demo "Mariposas de Medianoche".
@@ -61,3 +62,16 @@ const demoInput = {
 
 /** Validado al importar: si un dato no cumple el esquema, la demo falla al compilar o al cargar, no frente al invitado. */
 export const demoContent: InvitationContent = InvitationContent.parse(demoInput);
+
+/**
+ * La misma demo con otra plantilla (para /demo/<tema>): solo cambia el tema y los colores
+ * sugeridos de vestimenta. Así se comprueba que el tema cambia todo el aspecto sin tocar escenas.
+ */
+export function demoContentFor(themeId: ThemeId): InvitationContent {
+  if (themeId === demoContent.themeId) return demoContent;
+  return InvitationContent.parse({
+    ...demoInput,
+    themeId,
+    dressCode: { label: 'Formal', note: 'Te sugerimos estos colores', colors: [...themes[themeId].palette] },
+  } satisfies InvitationInput);
+}

@@ -81,7 +81,7 @@ export function Envelope({ name, onOpen, onReveal }: Props) {
 
   return (
     <div ref={root}>
-      <div className="env-overlay fixed inset-0 z-40 grid place-items-center overflow-hidden bg-surface">
+      <div className="env-overlay [--env-flap:var(--c-env-flap,1.5)] [--env-paper:var(--c-envelope,var(--c-bg-2))] [--env-pocket:var(--c-env-pocket,1.25)] fixed inset-0 z-40 grid place-items-center overflow-hidden bg-surface">
         {/* Mismo cielo que el fondo animado, con un resplandor dorado detrás del sobre */}
         <div aria-hidden="true" className="ambient-sky" />
         <div
@@ -96,18 +96,18 @@ export function Envelope({ name, onOpen, onReveal }: Props) {
           className="relative aspect-[3/2] w-[82vw] max-w-md cursor-pointer [perspective:1200px]"
         >
           {/* Parte trasera del sobre */}
-          <div className="env-case absolute inset-0 rounded-md bg-surface-2 shadow-2xl shadow-black/60" />
+          <div className="env-case absolute inset-0 rounded-md bg-(--env-paper) shadow-2xl shadow-black/60" />
 
           {/* Tarjeta interior */}
           <div aria-hidden="true" className="env-letter absolute inset-x-[6%] top-[6%] z-10 grid h-[88%] place-items-center rounded-sm bg-ink text-surface">
-            <span className="font-display text-[clamp(2rem,11vw,3.5rem)] leading-none">{name}</span>
+            <span className="honoree-name font-display text-[length:calc(var(--name-scale,1)*clamp(2rem,11vw,3.5rem))] leading-none">{name}</span>
           </div>
 
           {/* Bolsillo delantero (forma de V) */}
-          <div className="env-case absolute inset-0 z-20 rounded-md bg-surface-2 brightness-125 [clip-path:polygon(0_0,50%_52%,100%_0,100%_100%,0_100%)]" />
+          <div className="env-case absolute inset-0 z-20 rounded-md bg-(--env-paper) brightness-(--env-pocket) [clip-path:polygon(0_0,50%_52%,100%_0,100%_100%,0_100%)]" />
 
           {/* Solapa que se abre en 3D */}
-          <div className="env-flap absolute inset-x-0 top-0 z-30 h-[58%] origin-top bg-surface-2 brightness-150 [backface-visibility:hidden] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
+          <div className="env-flap absolute inset-x-0 top-0 z-30 h-[58%] origin-top bg-(--env-paper) brightness-(--env-flap) [backface-visibility:hidden] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
 
           {/* Sello de lacre con la inicial */}
           <div aria-hidden="true" className="env-seal absolute top-[58%] left-1/2 z-40 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent font-display text-3xl text-surface shadow-lg shadow-black/50 ring-4 ring-accent/40">

@@ -40,7 +40,7 @@ export default function Home() {
   return (
     // isolate: el fondo animado (z-index negativo) queda detrás del contenido
     <div className="brand relative isolate min-h-svh overflow-x-clip">
-      <Ambient butterflies={3} />
+      <Ambient motif="butterflies" count={3} />
 
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <span className="text-lg font-semibold tracking-[0.35em]">DEWA</span>

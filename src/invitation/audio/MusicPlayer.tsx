@@ -71,7 +71,7 @@ export function MusicPlayer({ src, title, ref }: Props) {
           onClick={toggle}
           aria-pressed={playing}
           aria-label={playing ? `Pausar música: ${title}` : `Reproducir música: ${title}`}
-          className={`fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 grid size-12 cursor-pointer place-items-center rounded-full border border-accent bg-black/40 text-accent backdrop-blur transition-[scale,background-color] duration-300 hover:scale-110 hover:bg-accent/20 ${playing ? "pulse-ring" : ""}`}
+          className={`fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 grid size-12 cursor-pointer place-items-center rounded-full border border-accent bg-surface/60 text-accent backdrop-blur transition-[scale,background-color] duration-300 hover:scale-110 hover:bg-accent/20 ${playing ? "pulse-ring" : ""}`}
         >
           {playing ? (
             <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true">

@@ -1,0 +1,28 @@
+/* Tema "Noche de Plata": negro, plata y blanco; moderno y elegante. */
+.theme-noche-de-plata {
+  --c-bg: #0b0c10;
+  --c-bg-2: #171a21;
+  --c-ink: #eef0f4;
+  --c-accent: #c3cad6;
+  --c-soft: #dfe4ec;
+  --c-glow: #3d4a63;
+  --c-star: #ffffff;
+
+  --c-accent-lo: #8a93a3;
+  --c-accent-hi: #ffffff;
+  --c-accent-top: #f2f5fa;
+  --c-btn-hi: #f1f4f8;
+  --c-btn-lo: #8f98a8;
+
+  --f-display: var(--font-allura), cursive;
+  --f-serif: var(--font-cormorant), serif;
+  --f-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --fs-hero: clamp(3.5rem, 18vw, 9rem);
+  --fs-title: clamp(2rem, 8vw, 4rem);
+  --fs-body: clamp(1rem, 4vw, 1.25rem);
+
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--f-sans);
+}

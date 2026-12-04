@@ -20,7 +20,7 @@ const NOTICES: Record<string, string> = {
 export default function EntrarPage({ searchParams }: PageProps<'/entrar'>) {
   return (
     <div className="brand relative isolate flex min-h-svh flex-col overflow-x-clip">
-      <Ambient butterflies={2} />
+      <Ambient motif="butterflies" count={2} />
 
       <header className="mx-auto w-full max-w-6xl px-6 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <Link href="/" className="text-lg font-semibold tracking-[0.35em]">

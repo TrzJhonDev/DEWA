@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef, type CSSProperties } from 'react';
+import type { AmbientMotif } from '@/invitation/themes/registry';
 
-/** Números pseudoaleatorios con semilla: las estrellas salen iguales en el servidor y en el navegador. */
+/** Números pseudoaleatorios con semilla: todo sale igual en el servidor y en el navegador. */
 function seeded(seed: number) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0;
@@ -17,8 +18,9 @@ function starField(count: number, seed: number, alpha: number) {
   return Array.from({ length: count }, () => {
     const x = (rand() * 100).toFixed(2);
     const y = (rand() * 160).toFixed(2); // más alto que la pantalla: con el paralaje la capa sube
-    const a = (alpha * (0.5 + rand() * 0.5)).toFixed(2);
-    return `${x}vw ${y}vh 0 0 rgb(255 248 230 / ${a})`;
+    const a = Math.round(alpha * (0.5 + rand() * 0.5) * 100);
+    // El color sale del tema (--c-star); cada estrella con su propia intensidad.
+    return `${x}vw ${y}vh 0 0 color-mix(in oklab, var(--c-star, #fff8e6) ${a}%, transparent)`;
   }).join(',');
 }
 
@@ -36,7 +38,7 @@ const FLIGHTS = [
   { path: 'fly-b', dur: '52s', delay: '-9s', size: 34, o: 0.55, flap: '0.36s' },
 ];
 
-/** Mariposa dorada: cada ala se cierra y abre con CSS (clases .bfly-wing-l / -r). */
+/** Mariposa: cada ala se cierra y abre con CSS (clases .bfly-wing-l / -r). */
 function Butterfly({ size }: { size: number }) {
   return (
     <svg viewBox="0 0 40 32" width={size} height={size * 0.8} fill="currentColor">
@@ -51,12 +53,81 @@ function Butterfly({ size }: { size: number }) {
   );
 }
 
+/** Pétalos que caen meciéndose y girando. */
+function Petals({ count }: { count: number }) {
+  const rand = seeded(99);
+  return Array.from({ length: count }, (_, i) => {
+    const size = 14 + rand() * 16;
+    const style = {
+      '--x': `${(rand() * 96).toFixed(1)}vw`,
+      '--dur': `${(16 + rand() * 14).toFixed(1)}s`,
+      '--delay': `${(-rand() * 30).toFixed(1)}s`,
+      '--sway': `${(3 + rand() * 3).toFixed(1)}s`,
+      '--drift': `${(rand() * 16 - 8).toFixed(1)}vw`,
+      opacity: (0.45 + rand() * 0.45).toFixed(2),
+    } as CSSProperties;
+    return (
+      <div key={i} className="petal" style={style}>
+        <svg viewBox="0 0 24 30" width={size} height={size * 1.25} className="petal-spin">
+          <path
+            d="M12 1C5 7 2 14 4 21s6 8 8 8 6-1 8-8-1-14-8-20Z"
+            fill={i % 3 === 0 ? 'var(--c-soft)' : 'var(--c-accent)'}
+            opacity={i % 3 === 0 ? 0.95 : 0.55}
+          />
+        </svg>
+      </div>
+    );
+  });
+}
+
+/** Destellos redondos y desenfocados que suben despacio (polvo de oro). */
+function Bokeh({ count }: { count: number }) {
+  const rand = seeded(57);
+  return Array.from({ length: count }, (_, i) => {
+    const size = 6 + rand() * 22;
+    const style = {
+      width: size,
+      height: size,
+      '--x': `${(rand() * 100).toFixed(1)}vw`,
+      '--dur': `${(18 + rand() * 18).toFixed(1)}s`,
+      '--delay': `${(-rand() * 36).toFixed(1)}s`,
+      '--drift': `${(rand() * 12 - 6).toFixed(1)}vw`,
+      '--o': (0.25 + rand() * 0.5).toFixed(2),
+      filter: `blur(${(size / 9).toFixed(1)}px)`,
+    } as CSSProperties;
+    return <div key={i} className="bokeh" style={style} />;
+  });
+}
+
+/** Estrellas fugaces: cruzan de vez en cuando (cada una pasa durante una parte pequeña de su ciclo). */
+function ShootingStars({ count }: { count: number }) {
+  const rand = seeded(31);
+  return Array.from({ length: count }, (_, i) => {
+    const style = {
+      top: `${(rand() * 45).toFixed(1)}vh`,
+      left: `${(35 + rand() * 70).toFixed(1)}vw`,
+      '--dur': `${(7 + rand() * 7).toFixed(1)}s`,
+      '--delay': `${(i * 2.7 + rand() * 2).toFixed(1)}s`,
+    } as CSSProperties;
+    return <div key={i} className="shooting-star" style={style} />;
+  });
+}
+
+type Props = {
+  motif?: AmbientMotif;
+  /** Cuántos adornos (mariposas, pétalos…). */
+  count?: number;
+  /** Cielo con estrellas (los temas claros no las usan). */
+  stars?: boolean;
+};
+
 /**
- * Fondo vivo: cielo con resplandores que se mueven despacio, tres capas de estrellas con paralaje,
- * mariposas volando y (con mouse) una luz dorada que sigue al cursor.
- * Todo es decorativo y va detrás del contenido; con "Reducir movimiento" queda quieto.
+ * Fondo vivo: cielo con resplandores que se mueven despacio, estrellas con paralaje,
+ * adornos del tema (mariposas, pétalos, destellos o estrellas fugaces) y, con mouse,
+ * una luz que sigue al cursor. Todo es decorativo y va detrás del contenido;
+ * con "Reducir movimiento" queda quieto y sin adornos.
  */
-export function Ambient({ butterflies = 3 }: { butterflies?: number }) {
+export function Ambient({ motif = 'butterflies', count = 3, stars = true }: Props) {
   const glow = useRef<HTMLDivElement>(null);
 
   // Luz que sigue al cursor: solo con mouse, como máximo una actualización por cuadro.
@@ -86,25 +157,30 @@ export function Ambient({ butterflies = 3 }: { butterflies?: number }) {
       <div className="ambient-sky" />
       <div className="ambient-orb ambient-orb-1" />
       <div className="ambient-orb ambient-orb-2" />
-      {LAYERS.map((l) => (
-        <div
-          key={l.size}
-          className="stars stars-twinkle stars-parallax"
-          style={{ width: l.size, height: l.size, boxShadow: l.shadow, '--rise': l.rise, '--tw': l.tw } as CSSProperties}
-        />
-      ))}
+      {stars &&
+        LAYERS.map((l) => (
+          <div
+            key={l.size}
+            className="stars stars-twinkle stars-parallax"
+            style={{ width: l.size, height: l.size, boxShadow: l.shadow, '--rise': l.rise, '--tw': l.tw } as CSSProperties}
+          />
+        ))}
       <div ref={glow} className="ambient-cursor" />
-      {FLIGHTS.slice(0, butterflies).map((f, i) => (
-        <div
-          key={i}
-          className="bfly"
-          style={
-            { '--path': f.path, '--dur': f.dur, '--delay': f.delay, '--flap': f.flap, opacity: f.o } as CSSProperties
-          }
-        >
-          <Butterfly size={f.size} />
-        </div>
-      ))}
+      {motif === 'butterflies' &&
+        FLIGHTS.slice(0, count).map((f, i) => (
+          <div
+            key={i}
+            className="bfly"
+            style={
+              { '--path': f.path, '--dur': f.dur, '--delay': f.delay, '--flap': f.flap, opacity: f.o } as CSSProperties
+            }
+          >
+            <Butterfly size={f.size} />
+          </div>
+        ))}
+      {motif === 'petals' && <Petals count={count} />}
+      {motif === 'bokeh' && <Bokeh count={count} />}
+      {motif === 'shooting-stars' && <ShootingStars count={count} />}
     </div>
   );
 }

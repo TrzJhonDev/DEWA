@@ -1,0 +1,35 @@
+/* Tema "Esmeralda Real": verde esmeralda profundo, dorado y letras clásicas. */
+.theme-esmeralda-real {
+  --c-bg: #04201b;
+  --c-bg-2: #0a3029;
+  --c-ink: #f3eee0;
+  --c-accent: #d6b25e;
+  --c-soft: #cfe8df;
+  --c-glow: #138a72;
+  --c-star: #fbeec8;
+
+  --c-accent-lo: #a8853a;
+  --c-accent-hi: #f6e2a6;
+  --c-accent-top: #fff5d6;
+  --c-btn-hi: #ecd18d;
+  --c-btn-lo: #9c7a2e;
+
+  /* Italiana: romana fina (no manuscrita). Va en mayúsculas espaciadas para verse de gala. */
+  --f-display: var(--font-italiana), serif;
+  --f-serif: var(--font-cormorant), serif;
+  --f-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --fs-hero: clamp(2.75rem, 14vw, 7rem);
+  --fs-title: clamp(2rem, 8vw, 4rem);
+  --fs-body: clamp(1rem, 4vw, 1.25rem);
+
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--f-sans);
+}
+/* El nombre de la quinceañera va en mayúsculas espaciadas (más ancho: se reduce con --name-scale) */
+.theme-esmeralda-real {
+  --name-case: uppercase;
+  --name-tracking: 0.08em;
+  --name-scale: 0.74;
+}

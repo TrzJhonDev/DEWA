@@ -8,6 +8,8 @@ type Props = {
   deadline: string;
   /** Número con lada internacional, sin "+". Si falta, WhatsApp deja elegir el contacto. */
   whatsapp?: string;
+  /** Colores del confeti (vienen del tema). */
+  confettiColors: readonly string[];
 };
 
 /** Construye el mensaje de confirmación que se envía por WhatsApp. */
@@ -34,7 +36,7 @@ function formatDeadline(iso: string) {
  * Escena 11 (versión demo): el formulario arma un mensaje y abre WhatsApp.
  * En el Paso 3.8 se cambia por un envío a /api/rsvp que guarda en la base de datos.
  */
-export function Rsvp({ honoree, maxCompanions, deadline, whatsapp }: Props) {
+export function Rsvp({ honoree, maxCompanions, deadline, whatsapp, confettiColors }: Props) {
   const [sent, setSent] = useState(false);
   const [attending, setAttending] = useState<boolean | null>(null);
 
@@ -60,7 +62,7 @@ export function Rsvp({ honoree, maxCompanions, deadline, whatsapp }: Props) {
     if (isAttending && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       // El confeti se descarga solo cuando hace falta.
       import('canvas-confetti').then(({ default: confetti }) =>
-        confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 }, colors: ['#C9A24B', '#E8E1F5', '#FFFFFF'] }),
+        confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 }, colors: [...confettiColors] }),
       );
     }
   }

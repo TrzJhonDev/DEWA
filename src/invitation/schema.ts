@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { themeIds } from './themes/registry';
 
 /** Hora local del evento en formato 24 h: "18:00". */
 const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Usa el formato HH:MM');
@@ -29,7 +30,8 @@ export type StoryItem = z.infer<typeof StoryItem>;
 
 export const InvitationContent = z.object({
   eventType: z.literal('xv'),
-  themeId: z.string(),
+  /** Plantilla: uno de los temas de themes/registry.ts. */
+  themeId: z.enum(themeIds),
   honoree: z.object({ name: z.string().min(1).max(40), phrase: z.string().max(160) }),
   /** ISO con zona: "2027-04-17T18:00:00-06:00". */
   date: z.iso.datetime({ offset: true }),

@@ -16,7 +16,7 @@ export function Closing({ name }: { name: string }) {
           {/* Nombre dorado con un brillo que lo recorre despacio */}
           <p
             data-reveal
-            className="text-gold shimmer mt-6 px-[0.3em] font-display text-[clamp(3.5rem,17vw,7.5rem)] leading-[1.2] text-balance"
+            className="text-gold shimmer mt-6 px-[0.3em] honoree-name font-display text-[length:calc(var(--name-scale,1)*clamp(3.5rem,17vw,7.5rem))] leading-[1.2] text-balance"
           >
             {name}
           </p>

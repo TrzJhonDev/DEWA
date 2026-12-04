@@ -7,8 +7,16 @@
   --c-accent: #c9a24b;
   --c-soft: #e8e1f5;
   --c-glow: #5b3fa8; /* violeta de los resplandores del fondo */
+  --c-star: #fff8e6;
 
-  /* Tipografías (variables creadas por next/font en src/app/layout.tsx) */
+  /* Degradado del dorado (texto .text-gold y botón .btn-gold) */
+  --c-accent-lo: #b38a3a;
+  --c-accent-hi: #f3dc9b;
+  --c-accent-top: #fff1c7;
+  --c-btn-hi: #e6c983;
+  --c-btn-lo: #a37c2c;
+
+  /* Tipografías (variables creadas por next/font en src/app/layout.tsx y themes/fonts.ts) */
   --f-display: var(--font-pinyon), cursive;
   --f-serif: var(--font-cormorant), serif;
   --f-sans: var(--font-manrope), system-ui, sans-serif;

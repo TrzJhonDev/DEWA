@@ -1,0 +1,42 @@
+/* Tema "Jardín de Rosas": claro, rosa empolvado y vino. Único tema de fondo claro. */
+.theme-jardin-de-rosas {
+  --c-bg: #fbf1ec;
+  --c-bg-2: #f3dcd6;
+  --c-ink: #3b1823; /* vino: buen contraste sobre el fondo claro */
+  --c-accent: #934459; /* rosa antiguo: contraste 5:1 sobre el fondo, sirve para textos pequeños */
+  --c-soft: #f7d9df;
+  --c-glow: #f0a6b6;
+  --c-star: #934459;
+
+  --c-accent-lo: #7c3346;
+  --c-accent-hi: #b9657a; /* degradado del texto: sin tonos tan claros que no se lean sobre el fondo */
+  --c-accent-top: #a85268;
+  --c-btn-hi: #a85268; /* el texto claro del botón mantiene contraste 4.5:1 en todo el degradado */
+  --c-btn-lo: #7a3448;
+  --c-on-accent: #fff8f5; /* texto del botón: claro sobre rosa */
+
+  /* Vidrio sobre fondo claro: tarjetas blancas más opacas, borde rosado y sombras vino suaves */
+  --c-glass: #ffffff;
+  --glass-hi: 72%;
+  --glass-lo: 45%;
+  --c-line: color-mix(in oklab, #934459 22%, transparent);
+  --c-shadow: #7a3a4a;
+
+  --f-display: var(--font-great-vibes), cursive;
+  --f-serif: var(--font-playfair), serif;
+  --f-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --fs-hero: clamp(3.25rem, 17vw, 8.5rem);
+  --fs-title: clamp(2rem, 8vw, 4rem);
+  --fs-body: clamp(1rem, 4vw, 1.25rem);
+
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--f-sans);
+}
+/* Sobre de papel rosa: en fondo claro las capas del sobre se distinguen oscureciendo, no aclarando */
+.theme-jardin-de-rosas {
+  --c-envelope: #e8bfc0;
+  --c-env-pocket: 1.05;
+  --c-env-flap: 0.92;
+}

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { requireHost } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
+import { themes } from '@/invitation/themes/registry';
 import { signOut } from '@/app/entrar/actions';
 import { createDraftEvent } from './actions';
 import { SubmitButton } from './SubmitButton';
@@ -17,9 +18,6 @@ const STATUS: Record<string, { label: string; className: string }> = {
   published: { label: 'Publicada', className: 'border-accent/50 text-accent' },
   archived: { label: 'Archivada', className: 'border-ink/15 text-ink/50' },
 };
-
-// Hasta el paso 3.4 (registro de temas) solo existe uno.
-const THEME_NAMES: Record<string, string> = { 'midnight-butterflies': 'Mariposas de Medianoche' };
 
 export default function AppHome() {
   return (
@@ -118,7 +116,7 @@ async function EventList() {
               <p className="font-serif text-xl leading-tight">{e.honoree || 'Invitación sin nombre'}</p>
               <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs ${status.className}`}>{status.label}</span>
             </div>
-            <p className="mt-1 text-sm text-ink/70">XV años · {THEME_NAMES[e.theme_id] ?? e.theme_id}</p>
+            <p className="mt-1 text-sm text-ink/70">XV años · {themes[e.theme_id as keyof typeof themes]?.name ?? e.theme_id}</p>
             <p className="mt-4 text-xs text-ink/55">
               {e.event_date ? `Evento: ${fmt.format(new Date(e.event_date))}` : `Creada el ${fmt.format(new Date(e.created_at))}`}
             </p>

@@ -34,10 +34,26 @@ src/
     ├── motion/                   # GSAP, Lenis, movimiento reducido
     ├── audio/MusicPlayer.tsx
     ├── scenes/                   # una escena por archivo
-    └── themes/midnight-butterflies/theme.css
+    └── themes/
+        ├── registry.ts           # las plantillas: nombre, colores, fondo animado, animación del nombre
+        ├── fonts.ts, styles.ts   # letras y hojas de estilo de todas las plantillas
+        └── <id>/theme.css        # variables de color y letra de cada plantilla
 ```
 
 **Regla:** las escenas no escriben textos fijos del evento; todo sale del contenido.
+
+## Plantillas
+
+Una plantilla es un tema visual sobre las mismas 12 escenas: cambiar `themeId` en el contenido cambia colores, letras, fondo animado (mariposas, pétalos, destellos o estrellas fugaces), la forma en que aparece el nombre y el confeti, sin tocar las escenas.
+
+| Plantilla | id | Vista previa |
+|---|---|---|
+| Mariposas de Medianoche | `midnight-butterflies` | [/demo](http://localhost:3000/demo) |
+| Jardín de Rosas (fondo claro) | `jardin-de-rosas` | [/demo/jardin-de-rosas](http://localhost:3000/demo/jardin-de-rosas) |
+| Esmeralda Real | `esmeralda-real` | [/demo/esmeralda-real](http://localhost:3000/demo/esmeralda-real) |
+| Noche de Plata | `noche-de-plata` | [/demo/noche-de-plata](http://localhost:3000/demo/noche-de-plata) |
+
+Para crear una nueva sigue los pasos al inicio de `src/invitation/themes/registry.ts`. Las escenas solo aparecen si el contenido las trae (sin fotos no hay historia, sin padres ni padrinos no hay escena de personas, con un solo lugar hay una sola escena de lugar).
 
 ## Configurar Supabase (base de datos y cuentas)
 
