@@ -1,14 +1,25 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Manrope, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// next/font sirve las fuentes desde nuestro dominio y evita saltos de diseño.
+// Ojo: renombra cada familia internamente, por eso los temas usan estas variables
+// (--font-*) y nunca el nombre literal ("Pinyon Script").
+const display = Pinyon_Script({
+  variable: "--font-pinyon",
+  weight: "400",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const serif = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  weight: ["400", "600"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+});
+
+const sans = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
 
@@ -17,13 +28,18 @@ export const metadata: Metadata = {
   description: "Invitaciones digitales que se abren como una película.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0b1026",
+  viewportFit: "cover", // permite usar env(safe-area-inset-*) en iPhone con notch
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${display.variable} ${serif.variable} ${sans.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

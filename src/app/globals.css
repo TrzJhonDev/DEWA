@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Tokens de diseño → utilidades de Tailwind.
+ * Cada tema (src/invitation/themes/<id>/theme.css) define las variables --c-*, --f-* y --fs-*;
+ * gracias a `inline`, las clases (bg-surface, text-accent, font-display, text-hero…)
+ * leen la variable del tema activo, así que cambiar de tema no exige tocar componentes.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--c-bg);
+  --color-surface-2: var(--c-bg-2);
+  --color-ink: var(--c-ink);
+  --color-accent: var(--c-accent);
+  --color-soft: var(--c-soft);
+
+  --font-display: var(--f-display);
+  --font-serif: var(--f-serif);
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --text-hero: var(--fs-hero);
+  --text-title: var(--fs-title);
+  --text-body: var(--fs-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Cada escena ocupa la pantalla completa del celular. */
+@utility scene {
+  min-height: 100svh; /* svh: no salta cuando aparece o se oculta la barra del navegador móvil */
+  display: grid;
+  place-items: center;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+  position: relative;
+  overflow: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Fondo oscuro también en el "rebote" del scroll de iPhone */
+  background: #0b1026;
+  color: #f4efe6;
+  font-family: var(--font-sans);
 }

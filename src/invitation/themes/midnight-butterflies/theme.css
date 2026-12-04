@@ -1,0 +1,23 @@
+/* Tema "Mariposas de Medianoche": azul medianoche, dorado y lila. */
+.theme-midnight-butterflies {
+  /* Colores */
+  --c-bg: #0b1026;
+  --c-bg-2: #141a3a;
+  --c-ink: #f4efe6;
+  --c-accent: #c9a24b;
+  --c-soft: #e8e1f5;
+
+  /* Tipografías (variables creadas por next/font en src/app/layout.tsx) */
+  --f-display: var(--font-pinyon), cursive;
+  --f-serif: var(--font-cormorant), serif;
+  --f-sans: var(--font-manrope), system-ui, sans-serif;
+
+  /* Tamaños fluidos: crecen con la pantalla sin pasar de un mínimo y un máximo */
+  --fs-hero: clamp(3.5rem, 18vw, 9rem);
+  --fs-title: clamp(2rem, 8vw, 4rem);
+  --fs-body: clamp(1rem, 4vw, 1.25rem);
+
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--f-sans);
+}
