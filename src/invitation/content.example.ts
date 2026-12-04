@@ -14,10 +14,10 @@ const demoInput = {
   parents: ['Laura Méndez', 'Ricardo Torres'],
   godparents: [{ role: 'Padrinos de honor', names: 'Ana y Jorge Ruiz' }],
   story: [
-    { src: '/demo/foto-1.jpg', alt: 'Valentina de niña', caption: 'Ayer soñaba con este día…' },
-    { src: '/demo/foto-2.jpg', alt: 'Valentina riendo', caption: '…hoy lo celebro con quienes más quiero.' },
-    { src: '/demo/foto-3.jpg', alt: 'Valentina con su vestido', caption: 'Quince años de historias.' },
-    { src: '/demo/foto-4.jpg', alt: 'Valentina y su familia', caption: 'Y las mejores están por venir.' },
+    { src: '/demo/foto-1.jpg', alt: 'Dos mariposas sobre una flor bajo el cielo estrellado', caption: 'Ayer soñaba con este día…' },
+    { src: '/demo/foto-2.jpg', alt: 'Pastel de tres pisos con flores lilas y luces de fiesta', caption: '…hoy lo celebro con quienes más quiero.' },
+    { src: '/demo/foto-3.jpg', alt: 'Vestido de XV años azul claro visto de espaldas en un jardín', caption: 'Quince años de historias.' },
+    { src: '/demo/foto-4.jpg', alt: 'Manos sosteniendo luces de bengala encendidas', caption: 'Y las mejores están por venir.' },
   ],
   venues: [
     {
@@ -56,7 +56,7 @@ const demoInput = {
     links: [{ label: 'Mesa de regalos', url: 'https://example.com' }],
   },
   rsvp: { deadline: '2027-04-01', maxCompanions: 2 },
-  music: { src: '/demo/musica.mp3', title: 'Vals de medianoche' },
+  music: { src: '/demo/musica.mp3', title: 'Piano Waltz · Clavier-Music' },
 } satisfies InvitationInput;
 
 /** Validado al importar: si un dato no cumple el esquema, la demo falla al compilar o al cargar, no frente al invitado. */

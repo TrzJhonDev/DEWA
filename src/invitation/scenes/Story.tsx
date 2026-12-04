@@ -59,13 +59,13 @@ function StoryPinned({ items }: { items: StoryItem[] }) {
             className="object-cover"
             priority={i === 0}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 via-35% to-transparent" />
         </figure>
       ))}
       {items.map((it, i) => (
         <p
           key={i}
-          className="story-caption absolute inset-x-6 bottom-[14svh] z-50 text-center font-serif text-title leading-tight text-balance"
+          className="story-caption absolute inset-x-6 bottom-[14svh] z-50 text-center font-serif text-title leading-tight text-balance [text-shadow:0_2px_14px_rgb(0_0_0/0.9)]"
         >
           {it.caption}
         </p>
@@ -80,8 +80,8 @@ function StoryStacked({ items }: { items: StoryItem[] }) {
       {items.map((it, i) => (
         <figure key={i} className="relative h-[100svh]">
           <Image src={it.src} alt={it.alt} fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-          <figcaption className="absolute inset-x-6 bottom-[14svh] text-center font-serif text-title leading-tight text-balance">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 via-35% to-transparent" />
+          <figcaption className="absolute inset-x-6 bottom-[14svh] text-center font-serif text-title leading-tight text-balance [text-shadow:0_2px_14px_rgb(0_0_0/0.9)]">
             {it.caption}
           </figcaption>
         </figure>

@@ -7,9 +7,14 @@ Anota aquí **cada** recurso de terceros (fuente, ilustración, foto, pista de m
 | Pinyon Script | `next/font/google` | Google Fonts | SIL Open Font License 1.1 (uso comercial permitido) | — |
 | Cormorant Garamond | `next/font/google` | Google Fonts | SIL Open Font License 1.1 | — |
 | Manrope | `next/font/google` | Google Fonts | SIL Open Font License 1.1 | — |
-| Vals provisional | `public/demo/musica.mp3` | Sintetizado por código para el proyecto (no es una grabación de terceros) | Propio | — |
+| *Piano Waltz – Elegant and Graceful Instrumental Music*, de Clavier-Music | `public/demo/musica.mp3` (recortada a 1:52 con fundido, 96 kbps) | [Pixabay](https://pixabay.com/music/modern-classical-piano-waltz-elegant-and-graceful-instrumental-music-285601/) | [Licencia de Contenido de Pixabay](https://pixabay.com/service/license-summary/): uso comercial sin atribución obligatoria; no se puede revender ni distribuir la pista sola. **Registrada en Content ID** (ver notas) | Página de la pista; descargada el 2026-12-03 |
+| Mariposas bajo el cielo estrellado, de Navi | `public/demo/foto-1.jpg` | [Unsplash](https://unsplash.com/photos/FajdgyIMpis) | [Licencia de Unsplash](https://unsplash.com/license): uso comercial sin atribución obligatoria | Página de la foto; descargada el 2026-12-03 |
+| Pastel con flores lilas, de Joanna Huang | `public/demo/foto-2.jpg` | [Unsplash](https://unsplash.com/photos/vctsnyOCiHc) | Licencia de Unsplash | Ídem |
+| Vestido de XV visto de espaldas, de QUINCES PERFECTOS | `public/demo/foto-3.jpg` | [Unsplash](https://unsplash.com/photos/7mq4oJc5SPw) | Licencia de Unsplash | Ídem |
+| Manos con luces de bengala, de Jayson Hinrichsen | `public/demo/foto-4.jpg` | [Unsplash](https://unsplash.com/photos/i4NUpkbR9uI) | Licencia de Unsplash | Ídem |
 
-## Pendientes
+## Notas
 
-- [ ] **Reemplazar `public/demo/musica.mp3`** por una pista con licencia comercial para web antes de publicar la demo (Paso 1.13). Guarda captura o PDF de la licencia y actualiza la tabla.
-- [ ] **Reemplazar `public/demo/foto-1.jpg` a `foto-4.jpg`**: ahora son degradados provisionales generados con ffmpeg (dicen "Foto N (provisional)"). Usa fotos de Unsplash o Pexels (vertical, máx. 2000 px) y anota aquí autor y enlace de cada una.
+- Las fotos están recortadas a 1200 × 1800 (vertical). Ninguna muestra una cara reconocible, para que la demo no parezca el anuncio de una persona real.
+- **Content ID:** la pista de música está registrada en Content ID. En la web no afecta. Si se usa en videos de YouTube, Instagram o TikTok (Paso 2.2), puede aparecer un reclamo; Pixabay explica cómo liberarlo en la página de la pista. Para los videos de redes conviene elegir una pista sin Content ID.
+- Si se reemplaza un recurso, actualiza su fila y guarda el comprobante de la licencia nueva.

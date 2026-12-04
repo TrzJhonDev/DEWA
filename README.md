@@ -47,8 +47,8 @@ src/
 
 ## Antes de publicar la demo
 
-- [ ] Reemplazar `public/demo/musica.mp3` (vals provisional) por una pista con licencia comercial.
-- [ ] Reemplazar `public/demo/foto-1.jpg` … `foto-4.jpg` (degradados provisionales) por fotos reales.
+- [x] Música con licencia comercial (Pixabay) en `public/demo/musica.mp3`.
+- [x] Fotos reales (Unsplash) en `public/demo/foto-1.jpg` … `foto-4.jpg`.
 - [ ] Poner tu número en `rsvp.whatsapp` dentro de `src/invitation/content.example.ts`.
 - [ ] Anotar cada recurso en [`assets/LICENCIAS.md`](assets/LICENCIAS.md).
 
