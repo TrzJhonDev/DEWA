@@ -49,7 +49,10 @@ La app corre en tu computadora; solo la base de datos de prueba vive en un proye
    - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
    - **Publishable key** (`sb_publishable_…`) → `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    - **Secret key** (`sb_secret_…`) → `SUPABASE_SECRET_KEY`
-4. Reinicia `npm run dev`.
+4. Crea las tablas: en Supabase abre **SQL Editor → New query**, pega el archivo [`supabase/migrations/20261204000000_esquema_inicial.sql`](supabase/migrations/20261204000000_esquema_inicial.sql) y pulsa **Run**. Los cambios futuros irán en archivos nuevos dentro de `supabase/migrations/`, en orden de fecha.
+5. Reinicia `npm run dev`.
+
+**Tablas:** `events` (borrador en `content`, copia publicada en `published_content`), `guests`, `rsvps` y `payments`. Todas con RLS: cada anfitrión solo ve lo suyo, y `plan`, `status` y `published_content` solo los cambia el servidor.
 
 `.env.local` no se sube a GitHub. La **secret key** da acceso total a la base: no la pegues en chats, capturas ni en código.
 
