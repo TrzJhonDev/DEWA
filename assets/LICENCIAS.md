@@ -12,4 +12,4 @@ Anota aquí **cada** recurso de terceros (fuente, ilustración, foto, pista de m
 ## Pendientes
 
 - [ ] **Reemplazar `public/demo/musica.mp3`** por una pista con licencia comercial para web antes de publicar la demo (Paso 1.13). Guarda captura o PDF de la licencia y actualiza la tabla.
-- [ ] Fotos de la demo (`public/demo/foto-*.jpg`, Paso 1.8).
+- [ ] **Reemplazar `public/demo/foto-1.jpg` a `foto-4.jpg`**: ahora son degradados provisionales generados con ffmpeg (dicen "Foto N (provisional)"). Usa fotos de Unsplash o Pexels (vertical, máx. 2000 px) y anota aquí autor y enlace de cada una.

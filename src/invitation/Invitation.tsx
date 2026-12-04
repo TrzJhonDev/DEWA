@@ -5,6 +5,7 @@ import { SmoothScroll } from './motion/SmoothScroll';
 import { Countdown } from './scenes/Countdown';
 import { Envelope } from './scenes/Envelope';
 import { Reveal } from './scenes/Reveal';
+import { Story } from './scenes/Story';
 import type { InvitationContent } from './schema';
 import './themes/midnight-butterflies/theme.css';
 
@@ -34,6 +35,7 @@ export function Invitation({ content, children }: Props) {
         />
         <Reveal name={content.honoree.name} phrase={content.honoree.phrase} dateLabel={dateLabel} play={revealed} />
         <Countdown date={content.date} />
+        {content.story.length > 0 && <Story items={content.story} />}
         {children}
         {content.music && <MusicPlayer ref={music} src={content.music.src} title={content.music.title} />}
       </main>

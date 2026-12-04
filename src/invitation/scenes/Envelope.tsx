@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { gsap, useGSAP } from '../motion/gsap';
+import { gsap, ScrollTrigger, useGSAP } from '../motion/gsap';
 import { useLenis } from '../motion/SmoothScroll';
 
 type Props = {
@@ -33,6 +33,8 @@ export function Envelope({ name, onOpen, onReveal }: Props) {
     return () => {
       html.style.overflow = '';
       lenis?.start();
+      // Al volver la barra de scroll cambia el ancho útil: recalcular posiciones de ScrollTrigger.
+      ScrollTrigger.refresh();
     };
   }, [lenis, gone]);
 
