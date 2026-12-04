@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { MusicPlayer, type MusicHandle } from './audio/MusicPlayer';
 import { SmoothScroll } from './motion/SmoothScroll';
+import { Closing } from './scenes/Closing';
 import { Countdown } from './scenes/Countdown';
 import { DressCode } from './scenes/DressCode';
 import { Envelope } from './scenes/Envelope';
@@ -9,6 +10,7 @@ import { Gifts } from './scenes/Gifts';
 import { Itinerary } from './scenes/Itinerary';
 import { People } from './scenes/People';
 import { Reveal } from './scenes/Reveal';
+import { Rsvp } from './scenes/Rsvp';
 import { Story } from './scenes/Story';
 import { Venue } from './scenes/Venue';
 import type { InvitationContent } from './schema';
@@ -48,6 +50,8 @@ export function Invitation({ content, children }: Props) {
         <Itinerary items={content.itinerary} />
         {content.dressCode && <DressCode {...content.dressCode} />}
         {content.gifts && <Gifts {...content.gifts} />}
+        <Rsvp honoree={content.honoree.name} {...content.rsvp} />
+        <Closing name={content.honoree.name} />
         {children}
         {content.music && <MusicPlayer ref={music} src={content.music.src} title={content.music.title} />}
       </main>
