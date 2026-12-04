@@ -3,13 +3,19 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP } from '../motion/gsap';
 import { useLenis } from '../motion/SmoothScroll';
 
-type Props = { name: string; onOpen: () => void };
+type Props = {
+  name: string;
+  /** Al tocar el sobre (dentro del gesto: aquí se puede iniciar el audio). */
+  onOpen: () => void;
+  /** Cuando el sobre empieza a desvanecerse y ya se ve la escena de abajo. */
+  onReveal: () => void;
+};
 
 /**
  * Escena 1: sobre cerrado a pantalla completa. Al tocarlo se abre en 3D,
  * arranca la música (dentro del gesto del usuario) y se libera el scroll.
  */
-export function Envelope({ name, onOpen }: Props) {
+export function Envelope({ name, onOpen, onReveal }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<'closed' | 'opening' | 'gone'>('closed');
   const gone = phase === 'gone';
@@ -49,6 +55,7 @@ export function Envelope({ name, onOpen }: Props) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reduce) {
+      onReveal();
       gsap.to('.env-overlay', { autoAlpha: 0, duration: 0.6, onComplete: done });
       return;
     }
@@ -63,7 +70,9 @@ export function Envelope({ name, onOpen }: Props) {
       .to('.env-letter', { yPercent: -60, duration: 0.8, ease: 'power3.out' }, '-=0.3')
       .to('.env-case', { yPercent: 140, duration: 0.7, ease: 'power3.in' }, '+=0.05')
       .to('.env-letter', { yPercent: -30, scale: 5, autoAlpha: 0, duration: 0.7, ease: 'power2.in' }, '<0.15')
-      .to('.env-overlay', { autoAlpha: 0, duration: 0.35 }, '-=0.25');
+      .addLabel('reveal', '-=0.25')
+      .call(onReveal, undefined, 'reveal')
+      .to('.env-overlay', { autoAlpha: 0, duration: 0.35 }, 'reveal');
   });
 
   if (gone) return null;

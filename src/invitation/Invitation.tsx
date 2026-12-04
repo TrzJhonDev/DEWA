@@ -1,8 +1,9 @@
 'use client';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { MusicPlayer, type MusicHandle } from './audio/MusicPlayer';
 import { SmoothScroll } from './motion/SmoothScroll';
 import { Envelope } from './scenes/Envelope';
+import { Reveal } from './scenes/Reveal';
 import type { InvitationContent } from './schema';
 import './themes/midnight-butterflies/theme.css';
 
@@ -15,11 +16,22 @@ type Props = {
 /** Arma todas las escenas en orden a partir del contenido. */
 export function Invitation({ content, children }: Props) {
   const music = useRef<MusicHandle>(null);
+  const [revealed, setRevealed] = useState(false);
+
+  // La zona horaria viene del contenido: la fecha se ve igual en el servidor y en cualquier celular.
+  const dateLabel = new Intl.DateTimeFormat('es', { dateStyle: 'full', timeZone: content.timezone }).format(
+    new Date(content.date),
+  );
 
   return (
     <SmoothScroll>
       <main className={`theme-${content.themeId}`}>
-        <Envelope name={content.honoree.name} onOpen={() => void music.current?.start()} />
+        <Envelope
+          name={content.honoree.name}
+          onOpen={() => void music.current?.start()}
+          onReveal={() => setRevealed(true)}
+        />
+        <Reveal name={content.honoree.name} phrase={content.honoree.phrase} dateLabel={dateLabel} play={revealed} />
         {children}
         {content.music && <MusicPlayer ref={music} src={content.music.src} title={content.music.title} />}
       </main>
