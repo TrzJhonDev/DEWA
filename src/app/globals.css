@@ -64,3 +64,25 @@ body {
   color: #f4efe6;
   font-family: var(--font-sans);
 }
+
+/*
+ * Marca DEWA (landing y páginas propias, no las invitaciones).
+ * Misma paleta que el tema de la demo, pero títulos en serif en vez de letra manuscrita.
+ */
+.brand {
+  --c-bg: #0b1026;
+  --c-bg-2: #141a3a;
+  --c-ink: #f4efe6;
+  --c-accent: #c9a24b;
+  --c-soft: #e8e1f5;
+
+  --f-display: var(--font-cormorant), serif;
+  --f-serif: var(--font-cormorant), serif;
+
+  --fs-hero: clamp(2.75rem, 11vw, 5.25rem);
+  --fs-title: clamp(2rem, 7vw, 3.25rem);
+  --fs-body: clamp(1rem, 3.6vw, 1.125rem);
+
+  background: var(--c-bg);
+  color: var(--c-ink);
+}

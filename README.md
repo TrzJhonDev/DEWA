@@ -21,8 +21,12 @@ Para probar en el celular con la misma red wifi: `http://<IP-de-tu-PC>:3000/demo
 ```
 src/
 ├── app/
-│   ├── page.tsx                  # portada (será la landing)
+│   ├── page.tsx                  # landing con lista de espera
 │   └── demo/                     # la invitación demo + imagen para compartir
+├── landing/
+│   ├── config.ts                 # precio de lanzamiento y qué incluye
+│   ├── waitlist.ts               # Server Action: guarda en data/waitlist.jsonl
+│   └── WaitlistForm.tsx, DemoVideo.tsx
 └── invitation/
     ├── Invitation.tsx            # arma las 12 escenas en orden
     ├── schema.ts                 # qué datos lleva una invitación (Zod)
@@ -34,6 +38,12 @@ src/
 ```
 
 **Regla:** las escenas no escriben textos fijos del evento; todo sale del contenido.
+
+## Landing y lista de espera
+
+- **Precio:** edita `launchPrice` (y opcionalmente `regularPrice`) en `src/landing/config.ts`. Mientras sea `null`, la landing ofrece "precio especial" sin cifra.
+- **Lista de espera:** cada registro se agrega como una línea en `data/waitlist.jsonl` (no se sube a GitHub: son datos personales). No se duplican correos ni números. Es provisional: en la Parte 3 pasa a la base de datos.
+- **Video de la demo:** `public/landing/demo.mp4` y su póster `demo-poster.jpg`. Vuelve a grabarlo cuando cambien las fotos o la música de la demo.
 
 ## Antes de publicar la demo
 

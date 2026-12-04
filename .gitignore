@@ -42,3 +42,6 @@ next-env.d.ts
 
 # claude code (ajustes locales)
 .claude/settings.local.json
+
+# lista de espera local (datos personales; se moverá a la base de datos en la Parte 3)
+/data/
