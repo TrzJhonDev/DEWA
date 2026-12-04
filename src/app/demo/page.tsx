@@ -1,6 +1,5 @@
 import { Invitation } from "@/invitation/Invitation";
 import { demoContent } from "@/invitation/content.example";
-import { MotionCheck } from "./MotionCheck";
 
 export const metadata = {
   title: `Mis XV años · ${demoContent.honoree.name}`,
@@ -8,10 +7,5 @@ export const metadata = {
 };
 
 export default function DemoPage() {
-  return (
-    <Invitation content={demoContent}>
-      {/* Provisional (Paso 1.4); las escenas reales lo irán reemplazando */}
-      <MotionCheck />
-    </Invitation>
-  );
+  return <Invitation content={demoContent} />;
 }
