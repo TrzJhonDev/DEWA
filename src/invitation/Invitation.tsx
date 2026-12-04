@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { MusicPlayer, type MusicHandle } from './audio/MusicPlayer';
 import { SmoothScroll } from './motion/SmoothScroll';
+import { Countdown } from './scenes/Countdown';
 import { Envelope } from './scenes/Envelope';
 import { Reveal } from './scenes/Reveal';
 import type { InvitationContent } from './schema';
@@ -32,6 +33,7 @@ export function Invitation({ content, children }: Props) {
           onReveal={() => setRevealed(true)}
         />
         <Reveal name={content.honoree.name} phrase={content.honoree.phrase} dateLabel={dateLabel} play={revealed} />
+        <Countdown date={content.date} />
         {children}
         {content.music && <MusicPlayer ref={music} src={content.music.src} title={content.music.title} />}
       </main>
