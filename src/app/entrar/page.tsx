@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const NOTICES: Record<string, string> = {
-  enlace: 'Ese enlace ya se usó o venció. Pide uno nuevo aquí abajo.',
+  enlace: 'Ese enlace no funcionó: ya se usó, venció o se abrió en otro navegador. Pide uno nuevo aquí abajo.',
   google: 'No se pudo entrar con Google. Intenta de nuevo o usa tu correo.',
 };
 
@@ -70,7 +70,11 @@ async function LoginArea({ searchParams }: Pick<PageProps<'/entrar'>, 'searchPar
           Cerraste sesión. ¡Hasta pronto!
         </p>
       )}
-      <LoginForm next={next} googleEnabled={process.env.NEXT_PUBLIC_AUTH_GOOGLE === '1'} />
+      <LoginForm
+        next={next}
+        googleEnabled={process.env.NEXT_PUBLIC_AUTH_GOOGLE === '1'}
+        codeEnabled={process.env.NEXT_PUBLIC_AUTH_EMAIL_CODE === '1'}
+      />
     </>
   );
 }

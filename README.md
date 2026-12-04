@@ -60,19 +60,20 @@ Clientes en `src/lib/supabase/`: `client.ts` (navegador), `server.ts` (servidor,
 
 ## Configurar el inicio de sesión (cuentas de anfitrión)
 
-Los anfitriones entran sin contraseña: escriben su correo y reciben un **enlace** y un **código de 6 dígitos** (el código sirve si abren el correo en otro aparato). Si es su primera vez, la cuenta se crea sola.
+Los anfitriones entran sin contraseña: escriben su correo y reciben un **enlace**. Si es su primera vez, la cuenta se crea sola.
 
-En Supabase (una sola vez):
+En Supabase (una sola vez): **Authentication → URL Configuration**
+- *Site URL:* `http://localhost:3000` (en producción, tu dominio).
+- *Redirect URLs:* agrega `http://localhost:3000/**`.
 
-1. **Authentication → URL Configuration**
-   - *Site URL:* `http://localhost:3000` (en producción, tu dominio).
-   - *Redirect URLs:* agrega `http://localhost:3000/**`.
-2. **Authentication → Emails → Templates**: en **Magic link** y en **Confirm sign up**, cambia
-   - *Subject:* `Tu enlace para entrar a DEWA`
-   - *Body:* pega el contenido de [`supabase/templates/entrar.html`](supabase/templates/entrar.html) (en modo *Source*).
-3. **Google (opcional):** en **Authentication → Sign In / Providers → Google** pega el *Client ID* y *Client Secret* de Google Cloud y pon `NEXT_PUBLIC_AUTH_GOOGLE=1` en `.env.local`. Sin eso, el botón de Google no aparece.
+**Mientras usemos el correo gratis de Supabase** (hasta el paso 3.12):
+- El correo llega en inglés, con la plantilla por defecto: Supabase ya no deja editarla sin SMTP propio.
+- El enlace hay que abrirlo **en el mismo navegador** donde se pidió.
+- Solo llega a los miembros de tu organización de Supabase, con un límite de pocos correos por hora. Sirve para probar.
 
-El correo que manda Supabase gratis solo llega a los miembros de tu organización de Supabase y tiene un límite de unos pocos correos por hora: sirve para probar. Para clientes reales se conecta Resend en el paso 3.12.
+**Con SMTP propio (Resend, paso 3.12):** en **Authentication → Emails** se pegan en **Magic link or OTP** y en **Confirm sign up** el asunto `Tu enlace para entrar a DEWA` y el cuerpo de [`supabase/templates/entrar.html`](supabase/templates/entrar.html) (en español, con el diseño de DEWA y un código de 6 dígitos). Luego se pone `NEXT_PUBLIC_AUTH_EMAIL_CODE=1` en `.env.local`: aparece el campo del código y el enlace funciona en cualquier navegador o aparato.
+
+**Google (opcional):** en **Authentication → Sign In / Providers → Google** pega el *Client ID* y *Client Secret* de Google Cloud y pon `NEXT_PUBLIC_AUTH_GOOGLE=1` en `.env.local`. Sin eso, el botón de Google no aparece.
 
 **Rutas:** `/entrar` (inicio de sesión), `/auth/confirm` (recibe el enlace del correo y la vuelta de Google) y `/app` (panel "Mis eventos", pide sesión). `src/lib/auth.ts` tiene `getHost()` / `requireHost()`: toda página o acción del panel pregunta ahí quién es el anfitrión.
 

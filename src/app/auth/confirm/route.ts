@@ -8,9 +8,10 @@ const OTP_TYPES: EmailOtpType[] = ['email', 'magiclink', 'signup', 'invite', 're
 /**
  * Aquí aterrizan los enlaces de los correos y la vuelta de Google.
  *
- * - Correo: ?token_hash=…&type=email → se verifica en el servidor. Funciona aunque el correo
- *   se abra en otro navegador o en el celular (no depende de nada guardado en el navegador).
- * - Google: ?code=… → se cambia por una sesión (sí necesita el mismo navegador donde se empezó).
+ * - Correo con plantilla propia: ?token_hash=…&type=email → se verifica en el servidor. Funciona aunque
+ *   el correo se abra en otro navegador o en el celular (no depende de nada guardado en el navegador).
+ * - Correo con la plantilla por defecto de Supabase, y Google: ?code=… → se cambia por una sesión
+ *   (necesita el mismo navegador donde se pidió el enlace).
  *
  * En ambos casos Supabase guarda la sesión en cookies y mandamos a la persona al panel.
  */
@@ -32,6 +33,7 @@ export async function GET(request: NextRequest) {
     ok = !error;
   }
 
-  const target = ok ? next : `/entrar?error=${code ? 'google' : 'enlace'}`;
+  // Un código fallido puede venir del correo (plantilla por defecto) o de Google: mismo aviso general.
+  const target = ok ? next : '/entrar?error=enlace';
   return NextResponse.redirect(new URL(target, request.nextUrl.origin));
 }

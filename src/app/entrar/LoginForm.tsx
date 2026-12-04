@@ -7,9 +7,10 @@ const field =
   'mt-2 block w-full rounded-xl border border-ink/20 bg-surface/70 px-4 py-3 text-base text-ink placeholder:text-ink/45 transition ' +
   'hover:border-ink/35 focus:border-accent focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--c-accent)_18%,transparent)] focus:outline-none aria-[invalid=true]:border-red-300';
 
-type Props = { next: string; googleEnabled: boolean };
+/** codeEnabled: el correo trae código de 6 dígitos (solo con plantilla propia, ver README). */
+type Props = { next: string; googleEnabled: boolean; codeEnabled: boolean };
 
-export function LoginForm({ next, googleEnabled }: Props) {
+export function LoginForm({ next, googleEnabled, codeEnabled }: Props) {
   const [sent, sendAction, sending] = useActionState(sendLoginEmail, { step: 'email' } as LoginState);
   const [verified, verifyAction, verifying] = useActionState(verifyLoginCode, { step: 'email' } as LoginState);
 
@@ -23,11 +24,13 @@ export function LoginForm({ next, googleEnabled }: Props) {
         <div role="status" className="text-center">
           <p className="font-serif text-2xl">Revisa tu correo</p>
           <p className="mt-2 text-ink/80">
-            Te enviamos un enlace a <strong className="text-ink">{codeStep.email}</strong>. Tócalo y entrarás solo.
+            Te enviamos un enlace a <strong className="text-ink">{codeStep.email}</strong>.{' '}
+            {codeEnabled ? 'Tócalo y entrarás solo.' : 'Ábrelo en este mismo navegador y entrarás solo.'}
           </p>
           {'resent' in codeStep && codeStep.resent && <p className="mt-2 text-sm text-accent">Te mandamos un correo nuevo.</p>}
         </div>
 
+        {codeEnabled && (
         <form action={verifyAction} noValidate className="space-y-4">
           <input type="hidden" name="email" value={codeStep.email} />
           <input type="hidden" name="next" value={next} />
@@ -57,6 +60,7 @@ export function LoginForm({ next, googleEnabled }: Props) {
             {verifying ? 'Revisando…' : 'Entrar con el código'}
           </button>
         </form>
+        )}
 
         <form action={sendAction} className="text-center text-sm text-ink/70">
           <input type="hidden" name="email" value={codeStep.email} />
