@@ -93,7 +93,7 @@ export function Envelope({ name, onOpen, onReveal }: Props) {
           <div className="env-case absolute inset-0 rounded-md bg-surface-2 shadow-2xl shadow-black/60" />
 
           {/* Tarjeta interior */}
-          <div className="env-letter absolute inset-x-[6%] top-[6%] z-10 grid h-[88%] place-items-center rounded-sm bg-ink text-surface">
+          <div aria-hidden="true" className="env-letter absolute inset-x-[6%] top-[6%] z-10 grid h-[88%] place-items-center rounded-sm bg-ink text-surface">
             <span className="font-display text-[clamp(2rem,11vw,3.5rem)] leading-none">{name}</span>
           </div>
 
@@ -104,7 +104,7 @@ export function Envelope({ name, onOpen, onReveal }: Props) {
           <div className="env-flap absolute inset-x-0 top-0 z-30 h-[58%] origin-top bg-surface-2 brightness-150 [backface-visibility:hidden] [clip-path:polygon(0_0,100%_0,50%_100%)]" />
 
           {/* Sello de lacre con la inicial */}
-          <div className="env-seal absolute top-[58%] left-1/2 z-40 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent font-display text-3xl text-surface shadow-lg shadow-black/50 ring-4 ring-accent/40">
+          <div aria-hidden="true" className="env-seal absolute top-[58%] left-1/2 z-40 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-accent font-display text-3xl text-surface shadow-lg shadow-black/50 ring-4 ring-accent/40">
             {name.charAt(0)}
           </div>
         </button>

@@ -10,7 +10,8 @@ export function Closing({ name }: { name: string }) {
           <p className="fade-in-view mt-4 font-display text-[clamp(3rem,15vw,6rem)] leading-none text-balance">{name}</p>
           <div className="fade-in-view mx-auto mt-8 h-px w-24 bg-accent/60" aria-hidden="true" />
         </div>
-        <footer className="pb-4 text-sm opacity-70">
+        {/* Sin `opacity` en el pie: apagaría también el enlace y bajaría su contraste. */}
+        <footer className="pb-4 text-sm text-ink/70">
           Hecho con <span className="font-semibold tracking-[0.2em]">DEWA</span> ·{' '}
           <Link href="/" className="text-accent underline underline-offset-4">
             Crea la tuya

@@ -24,6 +24,14 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
+  // Base para las URL absolutas de las imágenes al compartir (WhatsApp necesita la dirección completa).
+  // En Vercel se toma el dominio de producción; también se puede fijar con NEXT_PUBLIC_SITE_URL.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000"),
+  ),
   title: "DEWA · Invitaciones cinematográficas",
   description: "Invitaciones digitales que se abren como una película.",
 };
