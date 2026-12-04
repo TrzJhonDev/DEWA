@@ -56,7 +56,7 @@ export function WaitlistForm() {
           autoComplete="email"
           required
           maxLength={120}
-          placeholder="tu@correo.com o 55 1234 5678"
+          placeholder="tu@correo.com o +51 987 654 321"
           defaultValue={values?.contact}
           aria-invalid={!!errors.contact}
           aria-describedby={errors.contact ? 'wl-contact-error' : 'wl-contact-hint'}

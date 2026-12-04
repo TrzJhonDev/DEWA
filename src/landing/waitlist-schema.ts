@@ -23,7 +23,7 @@ const Contact = z
     }
     const digits = value.replace(/[\s()+.-]/g, '');
     if (/^\d{10,15}$/.test(digits)) return { kind: 'whatsapp' as const, value: digits };
-    ctx.addIssue({ code: 'custom', message: 'Escribe un correo o un número de WhatsApp con lada (10 a 15 dígitos).' });
+    ctx.addIssue({ code: 'custom', message: 'Escribe un correo o un número de WhatsApp con código de país (10 a 15 dígitos).' });
     return z.NEVER;
   });
 
